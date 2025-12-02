@@ -1,0 +1,35 @@
+services:
+  db:
+    image: postgres:latest
+    container_name: usermanager_db
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: usermanager2025
+      POSTGRES_DB: UserManagerDb
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./scripts:/docker-entrypoint-initdb.d
+    restart: always
+
+  api:
+    build:
+      context: .
+      dockerfile: src/UserManager.API/Dockerfile
+    ports:
+      - "5000:8080"
+    depends_on:
+      - db
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Host=db;Port=5432;Database=UserManagerDb;Username=admin;Password=usermanager2025
+
+  pgadmin:
+    image: dpage/pgadmin4
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@admin.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5050:80"
+    depends_on:
+      - db
