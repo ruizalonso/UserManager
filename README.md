@@ -58,8 +58,13 @@ dotnet test
 
 ## Endpoints Principales
 
+### Usuarios (`/api/Users`)
 -   `POST /api/Users`: Crear un usuario.
 -   `GET /api/Users`: Obtener todos los usuarios.
--   `GET /api/Users/countries`: Obtener países.
--   `GET /api/Users/countries/{id}/departments`: Obtener departamentos por país.
--   `GET /api/Users/departments/{id}/municipalities`: Obtener municipios por departamento.
+-   `PUT /api/Users/{id}`: Actualizar un usuario.
+-   `DELETE /api/Users/{id}`: Eliminar un usuario.
+
+### Ubicaciones (`/api/Locations`)
+-   `GET /api/Locations/countries`: Obtener países.
+-   `GET /api/Locations/countries/{id}/departments`: Obtener departamentos por país.
+-   `GET /api/Locations/departments/{id}/municipalities`: Obtener municipios por departamento.
